@@ -1,0 +1,11 @@
+ACME CORP - PAYROLL & STATUTORY COMPLIANCE SOP 2026
+
+Section 1: Salary Disbursement & Pay Cycle
+1.1 Pay Date: Salaries are processed and disbursed on the 30th/31st of every month (or the last working day).
+1.2 Pay Slips: Digital pay slips are published on the HRMS portal within 24 hours of salary credit.
+
+Section 2: Statutory Deductions
+2.1 Provident Fund (PF): 12% of Basic Salary is deducted as employee contribution, with a matching 12% employer contribution as per Employee Provident Fund Act.
+2.2 Employee State Insurance (ESI): Applicable to employees with gross monthly salary up to INR 21,000. Employee contribution is 0.75% and employer contribution is 3.25%.
+2.3 Tax Deducted at Source (TDS): Deducted based on employee's chosen Tax Regime (New Tax Regime vs Old Tax Regime) declared at the beginning of the financial year.
+2.4 Gratuity: Payable to employees after 5 years of continuous service calculated as (15 * Last Drawn Basic * Years of Service) / 26.

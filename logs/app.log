@@ -1,0 +1,38 @@
+2026-07-20 16:11:14.388 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:11:20.406 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:11:21.071 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:11:21.072 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-20 16:11:21.092 | INFO     | main:lifespan:27 - Creating default admin account (admin@hrms.local)...
+2026-07-20 16:11:41.824 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:11:41.890 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:11:41.891 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-20 16:11:41.899 | INFO     | main:lifespan:27 - Creating default admin account (admin@hrms.local)...
+2026-07-20 16:11:42.125 | INFO     | main:lifespan:37 - Application startup complete.
+2026-07-20 16:11:47.614 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:12:01.221 | INFO     | main:lifespan:39 - Application shutting down.
+2026-07-20 16:12:10.324 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:12:10.399 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:12:10.399 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-20 16:12:10.408 | INFO     | main:lifespan:27 - Creating default admin account (admin@hrms.com)...
+2026-07-20 16:12:10.626 | INFO     | main:lifespan:37 - Application startup complete.
+2026-07-20 16:12:59.775 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-20 16:13:14.990 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-20 16:13:15.059 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'sample_leave_policy.txt' with 1 chunks.
+2026-07-20 16:13:24.417 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'sample_payroll_policy.txt' with 1 chunks.
+2026-07-20 16:19:50.670 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:19:56.462 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:19:56.540 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-20 16:19:56.541 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-20 16:19:56.550 | INFO     | main:lifespan:37 - Application startup complete.
+2026-07-20 16:20:59.147 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-20 16:21:04.546 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-20 16:22:06.733 | INFO     | app.api.document_routes:delete_document:125 - Deleted document b94364e3-01b7-4f53-854a-c164071bd27d (sample_payroll_policy.txt)
+2026-07-20 16:22:07.507 | INFO     | app.api.document_routes:delete_document:125 - Deleted document 645546e6-082f-4641-9e67-d23235e9dfb0 (sample_leave_policy.txt)
+2026-07-20 16:51:13.363 | INFO     | app.api.document_routes:upload_document:72 - Ingested document '32a029b1e1653aafb1755d8339a1c744.pdf' with 144 chunks.
+2026-07-20 16:51:14.707 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'c328da14bbb15fc4ad571dc33e7a4ab3.pdf' with 47 chunks.
+2026-07-20 16:51:15.256 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'IWL-HR13 GUIDELINE ON WORKING HOUR ATTENDANCE AND LEAVE ACCOUNTING FOR EMPLOYEES WORKING OUT OF THE CORPORATE OFFICE AT NOIDA.pdf' with 3 chunks.
+2026-07-20 16:51:15.832 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'IWL-HR48 GUIDELINE ON LEAVE POLICY (FOR WIND, SOLAR & FMCG).pdf' with 5 chunks.
+2026-07-20 16:51:16.275 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'IWL-HR52 GUIDELINE ON WORKING HOURS, LATE ATTENDANCE & EXTENDED ALTERNATE SATURDAYS OFF FOR WIND & SOLAR BUSINESS.pdf' with 8 chunks.
+2026-07-20 16:51:16.438 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'IWL-HR77 GUIDELINE ON SPECIAL LEAVE FOR EMPLOYEES.pdf' with 3 chunks.
+2026-07-20 16:51:16.656 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'IWL-HR79 GUIDELINE ON WORK FROM HOME FOR WIND & SOLAR BUSINESS.pdf' with 4 chunks.
+2026-07-20 16:51:16.732 | INFO     | app.api.document_routes:upload_document:72 - Ingested document 'Probation And Confirmation Policy.pdf' with 2 chunks.
