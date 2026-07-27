@@ -34,6 +34,17 @@ async def lifespan(app: FastAPI):
             session.add(default_admin)
             await session.commit()
 
+    # Pre-warm RAG components (load embedding model and initialize vector store)
+    logger.info("Pre-warming RAG components (loading embedding model & vector store)...")
+    try:
+        from app.embeddings.bge_embedder import get_embedding_model
+        from app.vector_store.chroma_store import ChromaVectorStore
+        get_embedding_model()
+        ChromaVectorStore()
+        logger.info("RAG components pre-warmed successfully.")
+    except Exception as e:
+        logger.error(f"Error pre-warming RAG components: {e}")
+
     logger.info("Application startup complete.")
     yield
     logger.info("Application shutting down.")

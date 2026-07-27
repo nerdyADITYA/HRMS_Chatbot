@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+# pyrefly: ignore [missing-import]
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,7 +19,10 @@ class Settings(BaseSettings):
     # Ollama LLM Config
     MODEL: str = "qwen3:8b"
     OLLAMA_BASE_URL: str = "http://localhost:11434"
-    LLM_TIMEOUT: int = 120
+    LLM_TIMEOUT: int = 300
+    LLM_NUM_CTX: int = 3000
+    LLM_NUM_PREDICT: int = 300
+    LLM_NUM_THREAD: int = 14
 
     # Embeddings Config
     EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
@@ -32,7 +36,7 @@ class Settings(BaseSettings):
     QDRANT_COLLECTION_NAME: str = "hrms_knowledge"
 
     # Retrieval & Chunking Settings
-    TOP_K: int = 5
+    TOP_K: int = 2
     CHUNK_SIZE: int = 800
     CHUNK_OVERLAP: int = 200
 

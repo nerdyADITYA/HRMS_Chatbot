@@ -1,6 +1,9 @@
 from typing import AsyncGenerator, Optional
+# pyrefly: ignore [missing-import]
 import httpx
+# pyrefly: ignore [missing-import]
 from langchain_ollama import ChatOllama
+# pyrefly: ignore [missing-import]
 from langchain_core.messages import BaseMessage, SystemMessage, HumanMessage, AIMessage
 
 from app.config.settings import settings
@@ -11,12 +14,19 @@ class LocalLLMClient:
     def __init__(self, model_name: str = settings.MODEL, base_url: str = settings.OLLAMA_BASE_URL):
         self.model_name = model_name
         self.base_url = base_url
-        self.llm = ChatOllama(
-            model=self.model_name,
-            base_url=self.base_url,
-            temperature=0.2,
-            request_timeout=settings.LLM_TIMEOUT
-        )
+        ollama_kwargs = {
+            "model": self.model_name,
+            "base_url": self.base_url,
+            "temperature": 0.2,
+            "num_ctx": settings.LLM_NUM_CTX,
+            "num_predict": settings.LLM_NUM_PREDICT,
+            "reasoning": False,
+            "request_timeout": settings.LLM_TIMEOUT
+        }
+        if settings.LLM_NUM_THREAD and settings.LLM_NUM_THREAD > 0:
+            ollama_kwargs["num_thread"] = settings.LLM_NUM_THREAD
+            
+        self.llm = ChatOllama(**ollama_kwargs)
 
     async def check_health(self) -> bool:
         """Check if local Ollama server is reachable and model is loaded."""

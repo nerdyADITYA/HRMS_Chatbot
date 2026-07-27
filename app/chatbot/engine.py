@@ -73,17 +73,19 @@ class ChatEngine:
         question: str,
         company: str = None,
         department: str = None
-    ) -> AsyncGenerator[str, None]:
+    ) -> AsyncGenerator[dict, None]:
         """Async SSE streaming question answering generator."""
         clean_q = sanitize_input_text(question)
         if check_prompt_injection(clean_q):
-            yield "[Error: Potential prompt injection security violation.]"
+            yield {"type": "chunk", "content": "[Error: Potential prompt injection security violation.]"}
             return
 
         start_time = time.time()
         await self.memory_manager.save_message(session_id=session_id, sender="user", content=clean_q)
 
         retrieved_context, citations = self.retriever.retrieve(query=clean_q, company=company, department=department)
+        yield {"type": "sources", "sources": [c.model_dump() for c in citations]}
+
         history_text = await self.memory_manager.get_recent_messages_history(session_id=session_id)
         formatted_prompt = build_rag_prompt(retrieved_context, history_text, clean_q)
         langchain_messages = await self.memory_manager.build_langchain_messages(session_id, formatted_prompt)
@@ -91,7 +93,7 @@ class ChatEngine:
         full_response_chunks = []
         async for chunk in self.llm_client.stream_response(langchain_messages):
             full_response_chunks.append(chunk)
-            yield chunk
+            yield {"type": "chunk", "content": chunk}
 
         complete_answer = "".join(full_response_chunks)
         latency = round((time.time() - start_time) * 1000, 2)

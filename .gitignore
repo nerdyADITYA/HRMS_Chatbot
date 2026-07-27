@@ -1,0 +1,33 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python Cache & Builds
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node.js (Frontend)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Local databases & uploads
+*.sqlite
+*.sqlite3
+chroma_db/
+uploads/
+logs/
+
+# OS Files
+.DS_Store
+Thumbs.db

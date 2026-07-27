@@ -16,7 +16,7 @@ st.markdown("""
 <style>
     .main-header { font-size: 2.2rem; font-weight: 700; color: #1E293B; margin-bottom: 0.5rem; }
     .sub-header { font-size: 1.1rem; color: #64748B; margin-bottom: 2rem; }
-    .source-card { background-color: #F8FAFC; border-left: 4px solid #3B82F6; padding: 0.8rem; margin: 0.5rem 0; border-radius: 4px; }
+    .source-card { background-color: #0F172A; border: 1px solid #1E293B; border-left: 4px solid #3B82F6; padding: 0.8rem; margin: 0.5rem 0; border-radius: 6px; color: #F1F5F9; }
     .metric-container { background: #FFFFFF; border: 1px solid #E2E8F0; padding: 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
 </style>
 """, unsafe_allow_html=True)
@@ -35,6 +35,25 @@ def login_admin():
     if r.status_code == 200:
         return r.json().get("access_token")
     return None
+
+
+def format_response_with_think(text: str) -> str:
+    if not text:
+        return ""
+    if "<think>" in text:
+        parts = text.split("<think>", 1)
+        before = parts[0]
+        remainder = parts[1]
+        if "</think>" in remainder:
+            think_content, after = remainder.split("</think>", 1)
+            think_lines = "\n> ".join(think_content.strip().split("\n"))
+            formatted_think = f"> 🧠 **Thinking Process:**\n> {think_lines}\n\n"
+            return f"{before}{formatted_think}{after.lstrip()}"
+        else:
+            think_lines = "\n> ".join(remainder.strip().split("\n"))
+            formatted_think = f"> 🧠 **Thinking ...**\n> {think_lines}"
+            return f"{before}{formatted_think}"
+    return text
 
 
 # Sidebar Navigation
@@ -71,20 +90,19 @@ if page == "💬 Chat Assistant":
     if "current_session_id" not in st.session_state:
         st.session_state.current_session_id = None
 
-    # Display chat history
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
+            if msg["role"] == "assistant" and msg.get("generation_time"):
+                st.markdown(f'<div style="color: #64748b; font-size: 0.78rem; font-style: italic; margin-top: 0.4rem;">⏱️ Response generated in {msg["generation_time"]:.1f}s</div>', unsafe_allow_html=True)
             if msg.get("sources"):
                 with st.expander("📚 View Cited HR Sources"):
                     for src in msg["sources"]:
-                        st.markdown(f"""
-                        <div class="source-card">
-                            <strong>📄 {src.get('document_name')}</strong> (Page {src.get('page_number', 'N/A')}, Section: {src.get('section', 'General')})<br/>
-                            <em>Relevance Score: {src.get('score')}</em><br/>
-                            <p style="font-size:0.9rem; color:#475569; margin-top:0.4rem;">"{src.get('snippet')}"</p>
-                        </div>
-                        """, unsafe_allow_html=True)
+                        st.markdown(f"""<div class="source-card">
+<span style="color:#38BDF8; font-weight:bold;">📄 {src.get('document_name')}</span> (Page {src.get('page_number', 'N/A')}, Section: {src.get('section', 'General')})<br/>
+<em style="color:#94A3B8; font-size:0.85rem;">Relevance Score: {src.get('score')}</em><br/>
+<p style="font-size:0.9rem; color:#E2E8F0; margin-top:0.4rem; line-height:1.4;">"{src.get('snippet')}"</p>
+</div>""", unsafe_allow_html=True)
 
     # Chat Input
     if prompt := st.chat_input("How many casual leaves am I entitled to per year?"):
@@ -92,9 +110,13 @@ if page == "💬 Chat Assistant":
         with st.chat_message("user"):
             st.markdown(prompt)
 
+        import time
+        start_time = time.time()
+
         with st.chat_message("assistant"):
             message_placeholder = st.empty()
             full_response = ""
+            sources = []
 
             headers = {}
             if st.session_state.token:
@@ -107,37 +129,73 @@ if page == "💬 Chat Assistant":
                 "department": dept_filter
             }
 
-            # Fallback to standard HTTP if streaming is inactive
-            try:
-                r = requests.post(f"{API_BASE}/chat/message", json=payload, headers=headers, timeout=120)
-                if r.status_code == 200:
-                    data = r.json()
-                    st.session_state.current_session_id = data.get("session_id")
-                    full_response = data.get("content", "")
-                    message_placeholder.markdown(full_response)
+            with st.spinner("Thinking ... "):
+                try:
+                    response = requests.post(
+                        f"{API_BASE}/chat/stream",
+                        json=payload,
+                        headers=headers,
+                        stream=True,
+                        timeout=300
+                    )
+                    if response.status_code == 200:
+                        for line in response.iter_lines():
+                            if not line:
+                                continue
+                            line_str = line.decode("utf-8")
+                            if line_str.startswith("data: "):
+                                data_str = line_str[6:].strip()
+                                if data_str == "[DONE]":
+                                    break
+                                try:
+                                    event = json.loads(data_str)
+                                    event_type = event.get("type")
+                                    if event_type == "init":
+                                        st.session_state.current_session_id = event.get("session_id")
+                                    elif event_type == "sources":
+                                        sources = event.get("sources", [])
+                                    elif event_type == "chunk":
+                                        full_response += event.get("content", "")
+                                        elapsed = time.time() - start_time
+                                        timer_text = f'\n\n<div style="color: #64748b; font-size: 0.78rem; font-style: italic; margin-top: 0.4rem;">⏱️ Generating: {elapsed:.1f}s</div>'
+                                        message_placeholder.markdown(format_response_with_think(full_response) + timer_text, unsafe_allow_html=True)
+                                    elif "content" in event:
+                                        full_response += event.get("content", "")
+                                        elapsed = time.time() - start_time
+                                        timer_text = f'\n\n<div style="color: #64748b; font-size: 0.78rem; font-style: italic; margin-top: 0.4rem;">⏱️ Generating: {elapsed:.1f}s</div>'
+                                        message_placeholder.markdown(format_response_with_think(full_response) + timer_text, unsafe_allow_html=True)
+                                    elif "session_id" in event:
+                                        st.session_state.current_session_id = event.get("session_id")
+                                except json.JSONDecodeError:
+                                    full_response += data_str
+                                    elapsed = time.time() - start_time
+                                    timer_text = f'\n\n<div style="color: #64748b; font-size: 0.78rem; font-style: italic; margin-top: 0.4rem;">⏱️ Generating: {elapsed:.1f}s</div>'
+                                    message_placeholder.markdown(format_response_with_think(full_response) + timer_text, unsafe_allow_html=True)
 
-                    sources = data.get("sources", [])
-                    if sources:
-                        with st.expander("📚 View Cited HR Sources"):
-                            for src in sources:
-                                st.markdown(f"""
-                                <div class="source-card">
-                                    <strong>📄 {src.get('document_name')}</strong> (Page {src.get('page_number', 'N/A')}, Section: {src.get('section', 'General')})<br/>
-                                    <em>Relevance Score: {src.get('score')}</em><br/>
-                                    <p style="font-size:0.9rem; color:#475569; margin-top:0.4rem;">"{src.get('snippet')}"</p>
-                                </div>
-                                """, unsafe_allow_html=True)
+                        generation_time = time.time() - start_time
+                        timer_text = f'\n\n<div style="color: #64748b; font-size: 0.78rem; font-style: italic; margin-top: 0.4rem;">⏱️ Response generated in {generation_time:.1f}s</div>'
+                        message_placeholder.markdown(format_response_with_think(full_response) + timer_text, unsafe_allow_html=True)
 
-                    st.session_state.messages.append({
-                        "role": "assistant",
-                        "content": full_response,
-                        "sources": sources
-                    })
+                        if sources:
+                            with st.expander("📚 View Cited HR Sources"):
+                                for src in sources:
+                                    st.markdown(f"""<div class="source-card">
+<span style="color:#38BDF8; font-weight:bold;">📄 {src.get('document_name')}</span> (Page {src.get('page_number', 'N/A')}, Section: {src.get('section', 'General')})<br/>
+<em style="color:#94A3B8; font-size:0.85rem;">Relevance Score: {src.get('score')}</em><br/>
+<p style="font-size:0.9rem; color:#E2E8F0; margin-top:0.4rem; line-height:1.4;">"{src.get('snippet')}"</p>
+</div>""", unsafe_allow_html=True)
 
-                else:
-                    st.error(f"Error from server: {r.text}")
-            except Exception as e:
-                st.error(f"Failed to connect to backend server: {e}")
+                        st.session_state.messages.append({
+                            "role": "assistant",
+                            "content": format_response_with_think(full_response),
+                            "sources": sources,
+                            "generation_time": generation_time
+                        })
+
+                    else:
+                        st.error(f"Error from server: {response.text}")
+                except Exception as e:
+                    st.error(f"Failed to connect to backend server: {e}")
 
 
 elif page == "⚙️ Admin Dashboard":

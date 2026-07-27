@@ -1,3 +1,4 @@
+import json
 from typing import List
 # pyrefly: ignore [missing-import]
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -88,14 +89,14 @@ async def stream_chat_message(
     engine = ChatEngine(db)
 
     async def sse_generator():
-        yield f'data: {{"session_id": "{session_id}"}}\n\n'
-        async for chunk in engine.stream_answer_question(
+        yield f'data: {json.dumps({"type": "init", "session_id": session_id})}\n\n'
+        async for item in engine.stream_answer_question(
             session_id=session_id,
             question=req.question,
             company=req.company,
             department=req.department
         ):
-            yield f"data: {chunk}\n\n"
+            yield f"data: {json.dumps(item)}\n\n"
         yield "data: [DONE]\n\n"
 
     return StreamingResponse(sse_generator(), media_type="text/event-stream")
