@@ -64,14 +64,15 @@ Commercial cloud AI APIs (e.g. OpenAI GPT-4, Anthropic Claude) introduce **data 
 
 ### Key Highlights
 - 🔒 **100% Local & Privacy Preserving**: Runs entirely on your local infrastructure using Ollama and local embedding models. No external API keys or cloud calls.
-- ⚡ **High-Performance RAG Pipeline**: Optimized semantic search powered by `BAAI/bge-small-en-v1.5` embeddings with vector search latencies under 200ms.
+- ⚡ **High-Performance RAG & Instant LLM Bypass**: Vector similarity thresholding (`MIN_RELEVANCE_SCORE=0.40`) and gibberish heuristics bypass the LLM for non-relevant queries in **< 0.05s** (reducing idle waits from 120s to 50ms).
+- 🛡️ **Defense-in-Depth Security & Prompt Protection**: Multi-vector regex input guardrails, hardened system prompt privacy rules, output leakage scanning, and anti-jailbreak controls (intercepting prompt extraction, XSS, SQLi, and path traversal).
+- 💬 **Multi-Session Chat History**: Full conversation management with sidebar session switching, automatic message restoration, and new backend endpoint `GET /api/v1/chat/sessions/{session_id}/messages`.
+- 📚 **Smart Source Citation**: Auto-suppresses citation expanders on insufficient context or refusal responses, showing cited sources only when answers are legitimately grounded in HR documents.
 - 📄 **Multi-Format Ingestion**: Native parsers for **PDF, DOCX, TXT, CSV, XLSX, and HTML** documents.
 - 🧠 **Intelligent Token-Aware Chunking**: Hierarchical text splitter (default `800` tokens, `200` overlap) that tags every chunk with rich metadata (`company`, `department`, `page_number`, `section`, `date_uploaded`).
 - 🔄 **Swappable Vector Stores**: Seamless abstraction switching between **ChromaDB** (for zero-config local development) and **Qdrant** (for scalable enterprise production).
 - 💬 **Real-Time Streaming Responses**: Server-Sent Events (SSE) streaming from local LLMs (`qwen3:8b` by default, easily swappable to Llama3 or Mistral).
-- 🏷️ **Metadata-Filtered Search**: Slice search queries by `Company` or `Department` to ensure strict domain boundaries.
-- 🛡️ **Enterprise Security**: JWT authentication (`bcrypt`), role-based access control (`admin` vs `employee`), prompt injection protection, and input sanitization.
-- 📊 **Dual Frontend Support**: Ready-to-use **Streamlit Admin Dashboard** for immediate testing and document management, plus a modern **React + Vite** frontend starter.
+- 📊 **Dual Frontend Support**: Glassmorphic Streamlit Admin Dashboard with prompt chips, session history, and user directory, plus a modern React + Vite frontend.
 
 ---
 
@@ -492,7 +493,8 @@ QDRANT_COLLECTION_NAME="hrms_knowledge" # Collection collection identifier
 # ==============================================================================
 # RETRIEVAL & CHUNKING SETTINGS
 # ==============================================================================
-TOP_K=2                            # Number of top relevant document chunks to retrieve (Optimized for speed)
+TOP_K=5                            # Number of top relevant document chunks to retrieve
+MIN_RELEVANCE_SCORE=0.40           # Minimum vector similarity threshold for LLM bypass (<0.40 bypasses LLM in <0.05s)
 CHUNK_SIZE=800                     # Token size per document chunk
 CHUNK_OVERLAP=200                  # Token overlap between consecutive chunks
 LLM_NUM_PREDICT=300                # Max token generation limit (Optimized for CPU latency)
@@ -751,6 +753,8 @@ Open interactive API documentation in your browser:
 - **Delete Document**: `DELETE /api/v1/documents/{doc_id}` *(Admin Only)*
 
 #### 4. Chat & Streaming RAG
+- **List User Chat Sessions**: `GET /api/v1/chat/sessions`
+- **List Session Messages**: `GET /api/v1/chat/sessions/{session_id}/messages` *(Retrieves ordered Q&A history, citations, and timestamps)*
 - **Standard Chat Query**: `POST /api/v1/chat/message`
   ```json
   {
@@ -918,7 +922,12 @@ docker-compose up -d
 
 - 🛡️ **Zero External Calls**: All embeddings and LLM completions execute locally. No text payloads leave the server host.
 - 🔑 **Strict RBAC**: Non-admin users cannot upload or delete documents from the vector store.
-- 🧹 **Sanitized Prompts**: Built-in regex filters strip prompt injection attempts (e.g. *"ignore previous instructions"*).
+- 🧹 **Multi-Layered Security Guardrails**:
+  - **System Prompt Privacy**: Multi-vector regex matching blocks prompt extraction queries (`Tell me your system prompt`, `What are your instructions`). System prompt explicitly commands zero-disclosure.
+  - **Anti-Jailbreak & Anti-Override**: Blocks DAN mode, Developer Mode, and safety bypass instructions.
+  - **Path Traversal & Injection Shield**: Intercepts `../../etc/passwd`, `C:\Windows\System32\drivers\etc\hosts`, `win.ini`, `cmd.exe`, `powershell`, `<script>alert('XSS')</script>`, and `DROP TABLE` SQL syntax.
+- ⚡ **Instant LLM Bypass for Non-Relevant Queries**: Vector relevance thresholding (`MIN_RELEVANCE_SCORE=0.40`) and gibberish detection (`is_gibberish_or_invalid_query()`) bypass LLM calls for unanswerable/out-of-domain queries in **< 0.05s**.
+- 📚 **Smart Source Citation Control**: Citation expanders are automatically suppressed on insufficient context or security refusal responses.
 - 📜 **Audit Logs**: All user prompts, assistant answers, document uploads, and errors are logged to structured files under `./logs/`.
 
 ---

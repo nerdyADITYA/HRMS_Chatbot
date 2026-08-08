@@ -47,6 +47,43 @@ async def list_user_sessions(
     return result.scalars().all()
 
 
+@router.get("/sessions/{session_id}/messages", response_model=List[ChatMessageResponse])
+async def list_session_messages(
+    session_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    sess_result = await db.execute(
+        select(ChatSession).where(ChatSession.id == session_id, ChatSession.user_id == current_user.id)
+    )
+    session = sess_result.scalars().first()
+    if not session:
+        raise HTTPException(status_code=404, detail="Chat session not found.")
+
+    result = await db.execute(
+        select(ChatMessage)
+        .where(ChatMessage.session_id == session_id)
+        .order_by(ChatMessage.created_at.asc())
+    )
+    messages = result.scalars().all()
+    
+    response_list = []
+    for msg in messages:
+        sources_data = msg.sources or []
+        response_list.append(
+            ChatMessageResponse(
+                message_id=msg.id,
+                session_id=msg.session_id,
+                sender=msg.sender,
+                content=msg.content,
+                sources=sources_data,
+                latency_ms=msg.latency_ms,
+                created_at=msg.created_at
+            )
+        )
+    return response_list
+
+
 @router.post("/message", response_model=ChatMessageResponse)
 async def send_chat_message(
     req: ChatMessageRequest,

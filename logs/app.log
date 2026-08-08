@@ -288,3 +288,236 @@
 2026-07-24 17:35:55.268 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
 2026-07-24 17:35:55.269 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
 2026-07-24 17:35:55.269 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 09:05:31.991 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:05:38.875 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:05:39.022 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:05:39.023 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 09:05:39.054 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 09:05:39.055 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 09:05:45.987 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 09:05:45.988 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 09:05:45.988 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 09:29:50.315 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 09:29:53.188 | ERROR    | app.llm.ollama_client:stream_response:59 - Error streaming from Ollama LLM: All connection attempts failed
+2026-07-27 09:30:55.987 | INFO     | main:lifespan:50 - Application shutting down.
+2026-07-27 09:31:14.920 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:31:24.406 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:31:24.501 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:31:24.503 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 09:31:24.530 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 09:31:24.531 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 09:31:29.832 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 09:31:29.832 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 09:31:29.832 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 09:39:32.726 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 09:39:35.291 | ERROR    | app.llm.ollama_client:stream_response:59 - Error streaming from Ollama LLM: All connection attempts failed
+2026-07-27 09:41:05.185 | INFO     | main:lifespan:50 - Application shutting down.
+2026-07-27 09:41:22.829 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:41:32.732 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:41:32.823 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 09:41:32.824 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 09:41:32.849 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 09:41:32.850 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 09:41:39.188 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 09:41:39.189 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 09:41:39.189 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 09:42:06.154 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:08:24.004 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:08:31.338 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:08:31.423 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:08:31.424 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 11:08:31.455 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 11:08:31.455 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 11:08:37.743 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:08:37.744 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 11:08:37.744 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 11:09:06.117 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:25:06.809 | INFO     | main:lifespan:50 - Application shutting down.
+2026-07-27 11:27:32.842 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:27:43.955 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:27:44.093 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:27:44.094 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 11:27:44.116 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 11:27:44.116 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 11:27:49.956 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:27:49.957 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 11:27:49.957 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 11:28:17.267 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:32:27.387 | INFO     | main:lifespan:50 - Application shutting down.
+2026-07-27 11:32:42.767 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:32:42.911 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:32:42.915 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 11:32:42.953 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 11:32:42.954 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 11:32:48.240 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:32:48.241 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 11:32:48.241 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 11:33:26.184 | INFO     | main:lifespan:50 - Application shutting down.
+2026-07-27 11:33:38.265 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:33:38.340 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:33:38.341 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 11:33:38.367 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 11:33:38.368 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 11:33:43.782 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:33:43.783 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 11:33:43.783 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 11:33:51.160 | INFO     | main:lifespan:50 - Application shutting down.
+2026-07-27 11:33:59.627 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:33:59.678 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:33:59.679 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 11:33:59.696 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 11:33:59.696 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 11:34:05.025 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:34:05.025 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 11:34:05.025 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 11:34:05.131 | INFO     | main:lifespan:50 - Application shutting down.
+2026-07-27 11:34:14.916 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:34:15.000 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:34:15.001 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 11:34:15.065 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 11:34:15.065 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 11:34:20.555 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:34:20.556 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 11:34:20.556 | INFO     | main:lifespan:48 - Application startup complete.
+2026-07-27 11:45:44.818 | INFO     | main:lifespan:50 - Application shutting down.
+2026-07-27 11:46:01.303 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:46:07.935 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:46:07.996 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-07-27 11:46:07.997 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-07-27 11:46:08.011 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-07-27 11:46:08.012 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-07-27 11:46:13.533 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-07-27 11:46:13.534 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-07-27 11:46:13.534 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-03 10:47:53.639 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-03 10:48:08.665 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-03 10:48:08.889 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-03 10:48:08.892 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-03 10:48:08.945 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-03 10:48:08.945 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-03 10:48:17.340 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-03 10:48:17.341 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-03 10:48:17.341 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-03 11:03:43.874 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-03 11:07:22.161 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-03 11:07:54.260 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-03 11:07:54.436 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-03 11:07:54.439 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-03 11:07:54.491 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-03 11:07:54.493 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-03 11:08:02.544 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-03 11:08:02.545 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-03 11:08:02.546 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-03 11:11:33.788 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-03 11:30:59.138 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 17:17:03.096 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:17:09.922 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:17:10.109 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:17:10.111 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 17:17:10.138 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 17:17:10.138 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 17:17:16.543 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:17:16.544 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 17:17:16.544 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 17:19:32.962 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:26:47.084 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 17:27:53.112 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:27:53.240 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:27:53.242 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 17:27:53.273 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 17:27:53.274 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 17:27:59.738 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:27:59.739 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 17:27:59.739 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 17:31:16.055 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 17:31:28.810 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:31:35.454 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:31:35.503 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:31:35.505 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 17:31:35.518 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 17:31:35.518 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 17:31:41.178 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:31:41.179 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 17:31:41.180 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 17:33:01.744 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:37:35.471 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 17:37:46.668 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:37:46.743 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:37:46.744 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 17:37:46.763 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 17:37:46.763 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 17:37:52.231 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:37:52.231 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 17:37:52.232 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 17:42:13.605 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 17:42:37.766 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:42:37.816 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:42:37.817 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 17:42:37.834 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 17:42:37.834 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 17:42:45.440 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:42:45.441 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 17:42:45.441 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 17:43:01.454 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 17:43:15.326 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:43:21.823 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:43:21.869 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:43:21.870 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 17:43:21.884 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 17:43:21.885 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 17:43:28.049 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:43:28.049 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 17:43:28.050 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 17:46:02.538 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 17:46:10.889 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:46:10.936 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:46:10.937 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 17:46:10.953 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 17:46:10.954 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 17:46:16.684 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:46:16.684 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 17:46:16.684 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 17:46:16.786 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 17:46:25.063 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:46:25.114 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 17:46:25.115 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 17:46:25.129 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 17:46:25.130 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 17:46:30.407 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 17:46:30.408 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 17:46:30.408 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 17:50:03.300 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 18:03:08.173 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 18:03:25.994 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:03:26.080 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:03:26.081 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 18:03:26.102 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 18:03:26.102 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 18:03:31.534 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 18:03:31.535 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 18:03:31.535 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 18:03:31.638 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 18:03:46.556 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:03:46.602 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:03:46.603 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 18:03:46.619 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 18:03:46.620 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 18:03:52.039 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 18:03:52.040 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 18:03:52.040 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 18:04:15.492 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 18:04:38.134 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:04:38.182 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:04:38.183 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 18:04:38.198 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 18:04:38.199 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu
+2026-08-08 18:04:43.448 | INFO     | app.vector_store.chroma_store:__init__:22 - Initialized ChromaVectorStore at ./chroma_db
+2026-08-08 18:04:43.449 | INFO     | main:lifespan:44 - RAG components pre-warmed successfully.
+2026-08-08 18:04:43.449 | INFO     | main:lifespan:48 - Application startup complete.
+2026-08-08 18:04:54.256 | INFO     | main:lifespan:50 - Application shutting down.
+2026-08-08 18:05:14.890 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:05:29.862 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:05:29.993 | INFO     | app.utils.logging_config:setup_logging:38 - Logging initialized. Level: INFO
+2026-08-08 18:05:29.997 | INFO     | main:lifespan:19 - Initializing Database schema...
+2026-08-08 18:05:30.054 | INFO     | main:lifespan:38 - Pre-warming RAG components (loading embedding model & vector store)...
+2026-08-08 18:05:30.055 | INFO     | app.embeddings.bge_embedder:get_embedding_model:12 - Loading local embedding model: BAAI/bge-small-en-v1.5 on device: cpu

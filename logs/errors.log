@@ -1,0 +1,2 @@
+2026-07-27 09:29:53.188 | ERROR    | app.llm.ollama_client:stream_response:59 - Error streaming from Ollama LLM: All connection attempts failed
+2026-07-27 09:39:35.291 | ERROR    | app.llm.ollama_client:stream_response:59 - Error streaming from Ollama LLM: All connection attempts failed

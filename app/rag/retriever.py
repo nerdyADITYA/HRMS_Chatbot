@@ -15,7 +15,8 @@ class HRMSRetriever:
         query: str,
         company: str = None,
         department: str = None,
-        k: int = None
+        k: int = None,
+        doc_id: str = None
     ) -> Tuple[str, List[SourceCitation]]:
         """Retrieve relevant context chunks and source citations for prompt construction."""
         limit = k if k is not None else self.top_k
@@ -25,6 +26,8 @@ class HRMSRetriever:
             metadata_filter["company"] = company
         if department:
             metadata_filter["department"] = department
+        if doc_id:
+            metadata_filter["doc_id"] = doc_id
 
         results = self.vector_store.similarity_search(query=query, k=limit, metadata_filter=metadata_filter)
 
@@ -32,7 +35,12 @@ class HRMSRetriever:
         citations: List[SourceCitation] = []
 
         for idx, (chunk_text, meta, score) in enumerate(results):
-            doc_name = meta.get("filename", "HR Document")
+            orig_filename = meta.get("filename", "HR Document")
+            doc_id_meta = meta.get("doc_id")
+            if doc_id_meta and not orig_filename.startswith(doc_id_meta):
+                doc_name = f"{doc_id_meta}_{orig_filename}"
+            else:
+                doc_name = orig_filename
             comp = meta.get("company", "Global")
             dept = meta.get("department", "HR")
             page = meta.get("page_number")

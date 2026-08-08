@@ -36,7 +36,8 @@ class Settings(BaseSettings):
     QDRANT_COLLECTION_NAME: str = "hrms_knowledge"
 
     # Retrieval & Chunking Settings
-    TOP_K: int = 2
+    TOP_K: int = 5
+    MIN_RELEVANCE_SCORE: float = 0.40
     CHUNK_SIZE: int = 800
     CHUNK_OVERLAP: int = 200
 
